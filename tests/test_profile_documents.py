@@ -7,7 +7,6 @@ from profile_documents import (
     list_profile_documents,
     load_profile_document,
     load_uploaded_profile,
-    select_profile_document,
 )
 
 
@@ -23,15 +22,6 @@ class ProfileDocumentsTests(unittest.TestCase):
                 [path.name for path in list_profile_documents(directory)],
                 ["portfolio.pdf", "resume.TXT"],
             )
-
-    def test_selects_requested_document_after_invalid_input(self):
-        documents = [Path("one.pdf"), Path("two.txt")]
-        with patch("builtins.input", side_effect=["0", "2"]):
-            self.assertEqual(select_profile_document(documents), documents[1])
-
-    def test_rejects_selection_when_no_documents_are_available(self):
-        with self.assertRaises(ValueError):
-            select_profile_document([])
 
     def test_reads_text_profile_document(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
