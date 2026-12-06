@@ -30,6 +30,7 @@ st.markdown(
     .stApp { background: var(--paper) !important; color: var(--ink); }
     [data-testid="stHeader"] { background: transparent; }
     [data-testid="stToolbar"], footer { visibility: hidden; }
+    [data-testid="stExpandSidebarButton"] { visibility: visible !important; }
     .block-container { max-width: 1040px; padding: 2.5rem 2rem 5rem; }
     section[data-testid="stSidebar"] {
         background: var(--sidebar) !important;
