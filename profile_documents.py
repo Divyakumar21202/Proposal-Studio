@@ -1,6 +1,8 @@
+from io import BytesIO
 from pathlib import Path
 
 from langchain_community.document_loaders import PyPDFLoader
+from pypdf import PdfReader
 
 
 PROFILE_DOCUMENTS_DIR = Path(__file__).resolve().parent / "user_data"
@@ -21,23 +23,6 @@ def list_profile_documents(directory: Path = PROFILE_DOCUMENTS_DIR) -> list[Path
     )
 
 
-def select_profile_document(documents: list[Path]) -> Path:
-    if not documents:
-        raise ValueError("No profile documents are available to select.")
-
-    print("Available profile documents:")
-    for index, document in enumerate(documents, start=1):
-        print(f"{index}. {document.name}")
-
-    while True:
-        selection = input("Select a document by number: ").strip()
-        if selection.isdigit():
-            index = int(selection)
-            if 1 <= index <= len(documents):
-                return documents[index - 1]
-        print(f"Enter a number from 1 to {len(documents)}.")
-
-
 def load_profile_document(document: Path) -> str:
     suffix = document.suffix.lower()
     if suffix == ".pdf":
@@ -53,3 +38,20 @@ def load_profile_document(document: Path) -> str:
         raise ValueError("The document contains no extractable text.")
 
     return content
+
+
+def load_uploaded_profile(name: str, content: bytes) -> str:
+    suffix = Path(name).suffix.lower()
+    if suffix == ".pdf":
+        profile = "\n".join(
+            page.extract_text() or "" for page in PdfReader(BytesIO(content)).pages
+        )
+    elif suffix == ".txt":
+        profile = content.decode("utf-8")
+    else:
+        raise ValueError(f"Unsupported profile document type: {suffix or 'unknown'}")
+
+    if not profile.strip():
+        raise ValueError("The document contains no extractable text.")
+
+    return profile

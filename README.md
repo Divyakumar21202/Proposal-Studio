@@ -1,18 +1,25 @@
-# Job Proposal Maker
+<div align="center">
+  <img src="social-preview.png" alt="Job Proposal Maker — profile-grounded job proposal writing" width="100%">
+  <h1>Job Proposal Maker</h1>
+  <p><strong>Turn real experience into a better introduction.</strong></p>
+  <p>Generate a clear, tailored job proposal without inventing your story.</p>
+</div>
 
-- AI Agent Application which helps to create job proposal based on given information and data in form of .txt/.pdf files.
+## How it works
 
-## Setup
+Upload a PDF or TXT profile, paste a job description, and generate a draft grounded in your experience. Review it, then download it as a text file.
 
-1. Install the dependencies with `pip install -r requirements.txt`.
-2. Set `OPENAI_API_KEY` in a `.env` file in the project directory.
-3. Create a `user_data` folder next to `main.py` and place PDF or TXT profile documents in it.
-4. Run `python main.py` and select the profile document to use.
+## Run locally
 
-The `user_data` folder is ignored by Git because it may contain private profile information.
+1. Install dependencies: `pip install -r requirements.txt`
+2. Add `OPENAI_API_KEY=your-api-key` to `.env` in the project directory.
+3. Run `streamlit run streamlit_app.py` and open the local URL.
 
-## Contribution
+## Privacy
 
-- Contributions are welcome. Feel free to open an issue or fix the issue.
+Your profile, job description, and optional guidance are sent to OpenAI when generating a draft. The `user_data/` folder is ignored by Git because it may contain private profile information.
 
+## Contributing
+
+Contributions and fixes are welcome.
 

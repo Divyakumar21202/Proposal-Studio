@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from profile_documents import (
     list_profile_documents,
     load_profile_document,
-    select_profile_document,
+    load_uploaded_profile,
 )
 
 
@@ -23,21 +23,35 @@ class ProfileDocumentsTests(unittest.TestCase):
                 ["portfolio.pdf", "resume.TXT"],
             )
 
-    def test_selects_requested_document_after_invalid_input(self):
-        documents = [Path("one.pdf"), Path("two.txt")]
-        with patch("builtins.input", side_effect=["0", "2"]):
-            self.assertEqual(select_profile_document(documents), documents[1])
-
-    def test_rejects_selection_when_no_documents_are_available(self):
-        with self.assertRaises(ValueError):
-            select_profile_document([])
-
     def test_reads_text_profile_document(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             document = Path(temporary_directory) / "resume.txt"
             document.write_text("Python developer", encoding="utf-8")
 
             self.assertEqual(load_profile_document(document), "Python developer")
+
+    def test_reads_uploaded_text_profile(self):
+        self.assertEqual(
+            load_uploaded_profile("resume.TXT", b"Python developer"),
+            "Python developer",
+        )
+
+    def test_rejects_empty_or_unsupported_uploaded_profiles(self):
+        with self.assertRaisesRegex(ValueError, "no extractable text"):
+            load_uploaded_profile("resume.txt", b" \n")
+        with self.assertRaisesRegex(ValueError, "Unsupported"):
+            load_uploaded_profile("resume.md", b"profile")
+
+    def test_reads_uploaded_pdf_pages(self):
+        pages = [Mock(extract_text=lambda: "Python"), Mock(extract_text=lambda: "developer")]
+        with patch("profile_documents.PdfReader") as pdf_reader:
+            pdf_reader.return_value.pages = pages
+            self.assertEqual(
+                load_uploaded_profile("resume.pdf", b"pdf data"),
+                "Python\ndeveloper",
+            )
+
+        self.assertEqual(pdf_reader.call_args.args[0].getvalue(), b"pdf data")
 
     def test_reads_pdf_profile_document_pages(self):
         document = Path("resume.pdf")
