@@ -27,7 +27,13 @@ st.markdown(
         --accent: #b7a0ff;
         --line: #29282f;
     }
-    .stApp { background: var(--paper) !important; color: var(--ink); }
+    .stApp {
+        background:
+            radial-gradient(ellipse 125% 115% at 96% 0%, rgba(183, 160, 255, .11) 0%, rgba(183, 160, 255, .045) 42%, transparent 100%),
+            linear-gradient(145deg, #0b0b0d 0%, #0d0c11 54%, #09090b 100%) !important;
+        background-attachment: fixed;
+        color: var(--ink);
+    }
     [data-testid="stHeader"] { background: transparent; }
     [data-testid="stToolbar"], footer { visibility: hidden; }
     [data-testid="stExpandSidebarButton"] { visibility: visible !important; }
