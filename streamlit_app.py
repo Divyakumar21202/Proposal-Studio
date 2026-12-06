@@ -151,7 +151,12 @@ st.markdown(
         font-family: Inter, "Helvetica Neue", Arial, sans-serif;
         font-size: 20px; font-weight: 550; letter-spacing: -.035em;
     }
-    div[data-testid="stText"] pre {
+    div[data-testid="stCode"] {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--field);
+    }
+    div[data-testid="stCode"] pre {
         margin: 0; color: #d2d0d9; font-family: inherit; font-size: 14px;
         line-height: 1.85; white-space: pre-wrap;
     }
@@ -318,21 +323,25 @@ draft = st.session_state.get("proposal_draft")
 if draft and user_profile and st.session_state.get("proposal_request") == request:
     st.markdown("")
     with st.container(border=True):
-        st.markdown(
-            '<div class="result-head"><h2>Your proposal</h2>'
-            '<span class="status-pill">READY TO REVIEW</span></div>',
-            unsafe_allow_html=True,
-        )
+        heading, download = st.columns([3, 1], vertical_alignment="center")
+        with heading:
+            st.markdown(
+                '<div class="result-head"><h2>Your proposal</h2>'
+                '<span class="status-pill">READY TO REVIEW</span></div>',
+                unsafe_allow_html=True,
+            )
+        with download:
+            st.download_button(
+                "Download .txt",
+                data=draft,
+                file_name="job-proposal.txt",
+                mime="text/plain",
+                use_container_width=True,
+            )
         st.markdown(
             '<hr style="border:0;border-top:1px solid #e6e9e2;margin:18px 0">',
             unsafe_allow_html=True,
         )
-        st.text(draft)
-        st.download_button(
-            "Download as .txt",
-            data=draft,
-            file_name="job-proposal.txt",
-            mime="text/plain",
-        )
+        st.code(draft, language=None, wrap_lines=True)
 elif draft:
     st.info("Your inputs have changed. Generate a new proposal to match them.")
