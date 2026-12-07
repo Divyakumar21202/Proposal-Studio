@@ -8,15 +8,16 @@ from profile_documents import (
     load_uploaded_profile,
 )
 
+assets_dir = Path(__file__).parent / "assets"
 
 st.set_page_config(
     page_title="Proposal Studio",
-    page_icon=str(Path(__file__).with_name("proposal-studio-logo.png")),
+    page_icon=str(assets_dir / "proposal-studio-logo.png"),
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-logo_svg = Path(__file__).with_name("proposal-studio-logo.svg").read_text(
+logo_svg = (assets_dir / "proposal-studio-logo.svg").read_text(
     encoding="utf-8"
 )
 
