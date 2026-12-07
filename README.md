@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="social-preview.png" alt="Job Proposal Maker — profile-grounded job proposal writing" width="100%">
-  <h1>Job Proposal Maker</h1>
+  <img src="social-preview.png" alt="Proposal Studio — profile-grounded job proposal writing" width="100%">
+  <h1><img src="proposal-studio-logo.svg" alt="" width="40" height="40" align="middle"> Proposal Studio</h1>
   <p><strong>Turn real experience into a better introduction.</strong></p>
   <p>Generate a clear, tailored job proposal without inventing your story.</p>
 </div>

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 
 from profile_documents import (
@@ -9,9 +11,13 @@ from profile_documents import (
 
 st.set_page_config(
     page_title="Proposal Studio",
-    page_icon="✳",
+    page_icon=str(Path(__file__).with_name("proposal-studio-logo.png")),
     layout="wide",
     initial_sidebar_state="expanded",
+)
+
+logo_svg = Path(__file__).with_name("proposal-studio-logo.svg").read_text(
+    encoding="utf-8"
 )
 
 st.markdown(
@@ -84,11 +90,9 @@ st.markdown(
     }
     .brand { display: flex; align-items: center; gap: 11px; margin: 4px 0 34px; }
     .brand-mark {
-        display: grid; place-items: center; width: 34px; height: 34px;
-        border-radius: 9px; background: var(--accent); color: #17131f;
-        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-        font-size: 16px; font-weight: 750;
+        flex: none; width: 34px; height: 34px;
     }
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
     .brand-name { color: var(--ink); font-size: 12px; font-weight: 750; letter-spacing: .14em; }
     .brand-sub { margin-top: 2px; color: var(--muted); font-size: 9px; letter-spacing: .18em; }
     .side-label {
@@ -202,9 +206,9 @@ documents = list_profile_documents()
 
 with st.sidebar:
     st.markdown(
-        """
+        f"""
         <div class="brand">
-          <div class="brand-mark">P</div>
+          <div class="brand-mark" aria-hidden="true">{logo_svg}</div>
           <div><div class="brand-name">PROPOSAL</div><div class="brand-sub">STUDIO</div></div>
         </div>
     <div class="side-label">Workspace</div>
