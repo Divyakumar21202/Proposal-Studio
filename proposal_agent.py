@@ -1,7 +1,8 @@
-from langgraph.graph import StateGraph,START,END
+from pathlib import Path
 from typing import TypedDict
 
 from langchain_core.messages import SystemMessage
+from langgraph.graph import StateGraph,START,END
 
 from llms import llm_open_ai as llm
 
@@ -91,7 +92,9 @@ if __name__ == "__main__":
     # Save the Mermaid PNG to a file
     png_data = app.get_graph().draw_mermaid_png()
 
-    with open("graph.png", "wb") as f:
+    assets_dir = Path(__file__).with_name("assets")
+    assets_dir.mkdir(exist_ok=True)
+    with (assets_dir / "graph.png").open("wb") as f:
         f.write(png_data)
         print("Graph png has been generated successfully!")
 
