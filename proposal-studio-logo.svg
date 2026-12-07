@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#b7a0ff"/>
+  <text x="60" y="96" text-anchor="middle" fill="#17131f" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="88" font-weight="750">P</text>
+  <path d="m99 15 3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#f4f3f7"/>
+</svg>
